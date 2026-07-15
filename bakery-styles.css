@@ -112,4 +112,6 @@ a{
   width: 200px;
   height: 200px;
   margin: auto;
+  border: double 6px black;
+  padding: 2em;
 }
