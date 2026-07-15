@@ -106,3 +106,10 @@ a{
   border-bottom: 1px dotted;
   padding: 0.12em;
 }
+/* For the exercise */
+#bordering p{
+  background-color: #c2f670;
+  width: 200px;
+  height: 200px;
+  margin: auto;
+}
