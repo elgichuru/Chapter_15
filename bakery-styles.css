@@ -106,9 +106,6 @@ a{
   border-bottom: 1px dotted;
   padding: 0.12em;
 }
-<<<<<<< HEAD
-
-=======
 /* For the exercise */
 #bordering p{
   background-color: #c2f670;
@@ -118,4 +115,10 @@ a{
   border: double 6px black;
   padding: 2em;
 }
->>>>>>> 6c0723e15c69e1d4ed686b3b63379e76146a379e
+main img{
+  float: left;
+  margin: 0 16px 16px 0;
+}
+p.more{
+  clear: left;
+}
