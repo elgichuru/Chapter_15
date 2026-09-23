@@ -117,6 +117,15 @@ a{
   overflow: scroll;
   box-shadow: inset 20px 16px 6px gray;
 }
+<<<<<<< HEAD
 #container{
   display: flex;
+=======
+main img{
+  float: left;
+  margin: 0 16px 16px 0;
+}
+p.more{
+  clear: left;
+>>>>>>> c1b0ed4294aa0f447217ddc36ce38dd3fce46823
 }
