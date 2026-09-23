@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KCB STK Push Demo</title>
+    <link rel="stylesheet" href="stk-push-demo.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>KCB STK Push Demo</h1>
+      <p class="intro">
+        This page embeds the PHP STK Push function and shows how the request payload is built for a payment request.
+      </p>
+
+      <div class="card">
+        <div class="layout">
+          <div>
+            <pre class="code-block"><code>function initiateStkPush($token) {
+    $stkUrl = "https://uat.buni.kcbgroup.com/mm/api/request/1.0.0/stkpush";
+    $payload = [
+        "phoneNumber" => "254712123456",
+        "amount" => "1",
+        "invoiceNumber" => "1234567890",
+        "sharedShortCode" => true,
+        "orgShortCode" => "522522",
+        "orgPassKey" => "YOUR_ORG_PASSKEY",
+        "callbackUrl" => "https://yourdomain.com/webhook",
+        "transactionDescription" => "school fee payment"
+    ];
+
+    $ch = curl_init($stkUrl);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, [
+        "Authorization: Bearer $token",
+        "Content-Type: application/json"
+    ]);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+    $response = curl_exec($ch);
+    curl_close($ch);
+    return json_decode($response, true);
+}</code></pre>
+          </div>
+
+          <div class="panel">
+            <h2>Generate Sample Request</h2>
+
+            <label for="token">Access Token</label>
+            <input id="token" type="text" value="sample-access-token" />
+
+            <label for="phoneNumber">Phone Number</label>
+            <input id="phoneNumber" type="text" value="254712123456" />
+
+            <label for="amount">Amount</label>
+            <input id="amount" type="text" value="1" />
+
+            <label for="invoiceNumber">Invoice Number</label>
+            <input id="invoiceNumber" type="text" value="1234567890" />
+
+            <label for="orgShortCode">Organization Short Code</label>
+            <input id="orgShortCode" type="text" value="522522" />
+
+            <label for="callbackUrl">Callback URL</label>
+            <input id="callbackUrl" type="text" value="https://yourdomain.com/webhook" />
+
+            <label for="description">Transaction Description</label>
+            <input id="description" type="text" value="school fee payment" />
+
+            <button type="button" id="generateBtn">Create Request Payload</button>
+
+            <textarea id="output" readonly>Payload will appear here...</textarea>
+            <div id="status" class="result">Request payload created successfully.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const generateBtn = document.getElementById('generateBtn');
+      const output = document.getElementById('output');
+      const status = document.getElementById('status');
+
+      generateBtn.addEventListener('click', () => {
+        const payload = {
+          phoneNumber: document.getElementById('phoneNumber').value,
+          amount: document.getElementById('amount').value,
+          invoiceNumber: document.getElementById('invoiceNumber').value,
+          sharedShortCode: true,
+          orgShortCode: document.getElementById('orgShortCode').value,
+          orgPassKey: 'YOUR_ORG_PASSKEY',
+          callbackUrl: document.getElementById('callbackUrl').value,
+          transactionDescription: document.getElementById('description').value
+        };
+
+        const request = {
+          url: 'https://uat.buni.kcbgroup.com/mm/api/request/1.0.0/stkpush',
+          headers: {
+            Authorization: 'Bearer ' + document.getElementById('token').value,
+            'Content-Type': 'application/json'
+          },
+          payload: payload
+        };
+
+        output.value = JSON.stringify(request, null, 2);
+        status.classList.add('visible');
+      });
+    </script>
+  </body>
+</html>

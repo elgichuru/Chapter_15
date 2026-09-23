@@ -111,7 +111,12 @@ a{
   background-color: #c2f670;
   width: 200px;
   height: 200px;
-  margin: auto;
-  border: double 6px black;
-  padding: 2em;
+  margin: 0 auto;
+  border: solid 4px rgb(240, 17, 17);
+  padding: 0 30em;
+  overflow: scroll;
+  box-shadow: inset 20px 16px 6px gray;
+}
+#container{
+  display: flex;
 }
